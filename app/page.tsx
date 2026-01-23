@@ -108,7 +108,7 @@ function FloatingRecyclingElements() {
           style={{
             left: `${element.x}%`,
             top: "-100px",
-            color: "rgba(163, 230, 53, 0.35)",
+            color: "rgba(141, 191, 90, 0.35)",
             animationDelay: `${element.delay}s`,
             animationDuration: `${element.duration * 2}s`,
           }}
