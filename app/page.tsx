@@ -34,7 +34,102 @@ const scaleIn = {
   },
 };
 
-// Componente de partículas flotantes
+// Componente de elementos flotantes temáticos de reciclaje
+function FloatingRecyclingElements() {
+  const [elements, setElements] = useState<
+    {
+      id: number;
+      type: "leaf" | "leaf2" | "recycle" | "drop";
+      x: number;
+      size: number;
+      duration: number;
+      delay: number;
+      rotation: number;
+    }[]
+  >([]);
+
+  useEffect(() => {
+    const types: ("leaf" | "leaf2" | "recycle" | "drop")[] = ["leaf", "leaf2", "recycle", "drop"];
+    setElements(
+      Array.from({ length: 12 }, (_, i) => ({
+        id: i,
+        type: types[Math.floor(Math.random() * types.length)],
+        x: Math.random() * 100,
+        size: Math.random() * 24 + 16,
+        duration: Math.random() * 15 + 20,
+        delay: Math.random() * 12,
+        rotation: Math.random() * 360,
+      }))
+    );
+  }, []);
+
+  if (elements.length === 0) return null;
+
+  const renderElement = (type: string, size: number) => {
+    switch (type) {
+      case "leaf":
+        return (
+          <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
+            <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z" />
+          </svg>
+        );
+      case "leaf2":
+        return (
+          <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
+            <path d="M6.05,8.05C7.04,7.06 8.33,6.5 9.7,6.5C11.07,6.5 12.36,7.06 13.35,8.05C14.34,9.04 14.9,10.33 14.9,11.7C14.9,13.07 14.34,14.36 13.35,15.35L9.7,19L6.05,15.35C5.06,14.36 4.5,13.07 4.5,11.7C4.5,10.33 5.06,9.04 6.05,8.05M9.7,7.5C8.59,7.5 7.54,7.93 6.76,8.71C5.98,9.5 5.5,10.59 5.5,11.7C5.5,12.81 5.98,13.9 6.76,14.68L9.7,17.62L12.64,14.68C13.42,13.9 13.9,12.81 13.9,11.7C13.9,10.59 13.42,9.5 12.64,8.71C11.86,7.93 10.81,7.5 9.7,7.5Z" />
+          </svg>
+        );
+      case "recycle":
+        return (
+          <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
+            <path d="M21.82,15.42L19.32,19.75C18.83,20.61 17.92,21.06 17,21H15V23L12.5,18.5L15,14V16H17.82L15.6,12.15L19.93,9.65L21.73,12.77C22.25,13.54 22.32,14.57 21.82,15.42M9.21,3.06H14.21C15.19,3.06 16.04,3.63 16.45,4.45L17.45,6.19L19.18,5.19L16.54,9.6L11.39,9.69L13.12,8.69L11.71,6.24L9.5,10.09L5.16,7.59L6.96,4.47C7.37,3.64 8.22,3.06 9.21,3.06M5.05,19.76L2.55,15.43C2.06,14.58 2.13,13.56 2.64,12.79L3.64,11.06L1.91,10.06L7.05,10.14L9.7,14.56L7.97,13.56L6.56,16H11V21H7.4C6.47,21.07 5.55,20.61 5.05,19.76Z" />
+          </svg>
+        );
+      case "drop":
+        return (
+          <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
+            <path d="M12,20A6,6 0 0,1 6,14C6,10 12,3.25 12,3.25C12,3.25 18,10 18,14A6,6 0 0,1 12,20Z" />
+          </svg>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div
+      className="absolute top-0 left-0 right-0 pointer-events-none"
+      style={{ zIndex: 1, height: "800vh" }}
+    >
+      {elements.map((element) => (
+        <motion.div
+          key={element.id}
+          className="absolute falling-element-absolute"
+          style={{
+            left: `${element.x}%`,
+            top: "-100px",
+            color: "rgba(163, 230, 53, 0.35)",
+            animationDelay: `${element.delay}s`,
+            animationDuration: `${element.duration * 2}s`,
+          }}
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{
+              duration: element.duration,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          >
+            {renderElement(element.type, element.size)}
+          </motion.div>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+// Componente de partículas flotantes para el hero
 function FloatingParticles() {
   const [particles, setParticles] = useState<
     { id: number; size: number; x: number; y: number; duration: number; delay: number }[]
@@ -598,8 +693,8 @@ function ClientsSection() {
     nombre: `Cliente ${i + 1}`,
   }));
 
-  // Duplicamos los items para crear el efecto infinito
-  const duplicatedItems = [...placeholders, ...placeholders];
+  // Triplicamos para asegurar el loop seamless
+  const allItems = [...placeholders, ...placeholders, ...placeholders];
 
   return (
     <section
@@ -644,21 +739,22 @@ function ClientsSection() {
         <motion.div
           className="flex gap-6 py-4"
           animate={{
-            x: [0, -50 * placeholders.length * 16],
+            x: ["0%", "-33.33%"],
           }}
           transition={{
             x: {
               duration: 30,
               repeat: Infinity,
               ease: "linear",
+              repeatType: "loop",
             },
           }}
           style={{ width: "max-content" }}
         >
-          {duplicatedItems.map((cliente, index) => (
+          {allItems.map((_, index) => (
             <div
-              key={`${cliente.id}-${index}`}
-              className="bg-verde-bosque-light/30 border border-verde-limon/10 rounded-2xl p-6 flex items-center justify-center w-48 h-32 shrink-0 hover:border-verde-limon/30 transition-all duration-300"
+              key={`client-${index}`}
+              className="w-48 h-32 shrink-0 bg-verde-bosque-light/30 border border-verde-limon/10 rounded-2xl p-6 flex items-center justify-center hover:border-verde-limon/30 transition-all duration-300"
             >
               <div className="text-center">
                 <div className="w-14 h-14 bg-verde-limon/10 rounded-xl mx-auto mb-2 flex items-center justify-center">
@@ -904,7 +1000,8 @@ function Footer() {
 // Página principal
 export default function Home() {
   return (
-    <main className="bg-background">
+    <main className="bg-background relative overflow-x-clip">
+      <FloatingRecyclingElements />
       <Navbar />
       <HeroSection />
       <AboutSection />
