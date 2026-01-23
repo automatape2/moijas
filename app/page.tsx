@@ -591,12 +591,15 @@ function ServicesSection() {
   );
 }
 
-// Sección Clientes
+// Sección Clientes - Carrusel infinito
 function ClientsSection() {
   const placeholders = Array.from({ length: 8 }, (_, i) => ({
     id: i + 1,
     nombre: `Cliente ${i + 1}`,
   }));
+
+  // Duplicamos los items para crear el efecto infinito
+  const duplicatedItems = [...placeholders, ...placeholders];
 
   return (
     <section
@@ -630,36 +633,48 @@ function ClientsSection() {
             Empresas líderes que apuestan por la gestión ambiental responsable
           </motion.p>
         </motion.div>
+      </div>
+
+      {/* Carrusel infinito */}
+      <div className="relative w-full overflow-hidden">
+        {/* Gradientes de fade en los bordes */}
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-verde-bosque to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-verde-bosque to-transparent z-10 pointer-events-none" />
 
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={staggerContainer}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6"
+          className="flex gap-6 py-4"
+          animate={{
+            x: [0, -50 * placeholders.length * 16],
+          }}
+          transition={{
+            x: {
+              duration: 30,
+              repeat: Infinity,
+              ease: "linear",
+            },
+          }}
+          style={{ width: "max-content" }}
         >
-          {placeholders.map((cliente) => (
-            <motion.div
-              key={cliente.id}
-              variants={scaleIn}
-              whileHover={{ scale: 1.05 }}
-              className="bg-verde-bosque-light/30 border border-verde-limon/10 rounded-2xl p-8 flex items-center justify-center aspect-[4/3] hover:border-verde-limon/30 transition-all duration-300"
+          {duplicatedItems.map((cliente, index) => (
+            <div
+              key={`${cliente.id}-${index}`}
+              className="bg-verde-bosque-light/30 border border-verde-limon/10 rounded-2xl p-6 flex items-center justify-center w-48 h-32 shrink-0 hover:border-verde-limon/30 transition-all duration-300"
             >
               <div className="text-center">
-                <div className="w-16 h-16 bg-verde-limon/10 rounded-xl mx-auto mb-3 flex items-center justify-center">
+                <div className="w-14 h-14 bg-verde-limon/10 rounded-xl mx-auto mb-2 flex items-center justify-center">
                   <svg
-                    className="w-8 h-8 text-verde-limon/50"
+                    className="w-7 h-7 text-verde-limon/50"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" />
                   </svg>
                 </div>
-                <p className="text-text-muted/50 text-sm font-medium">
+                <p className="text-text-muted/50 text-xs font-medium">
                   Logo cliente
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </motion.div>
       </div>
