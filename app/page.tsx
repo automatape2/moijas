@@ -686,139 +686,49 @@ function ServicesSection() {
   );
 }
 
-// Sección Galería - Flota y Trabajadores
+// Sección Galería - Flota
 function GallerySection() {
   const flotaImages = [
-    { id: 1, titulo: "Camión Compactador", descripcion: "Unidad especializada para recolección" },
-    { id: 2, titulo: "Volquete Industrial", descripcion: "Transporte de residuos sólidos" },
-    { id: 3, titulo: "Camión Cisterna", descripcion: "Limpieza y saneamiento" },
-    { id: 4, titulo: "Furgón Cerrado", descripcion: "Residuos peligrosos" },
-    { id: 5, titulo: "Mini Cargador", descripcion: "Operaciones en planta" },
-    { id: 6, titulo: "Camioneta Supervisión", descripcion: "Logística y coordinación" },
-  ];
-
-  const trabajadoresImages = [
-    { id: 1, titulo: "Clasificación", descripcion: "Separación de materiales reciclables" },
-    { id: 2, titulo: "Procesamiento", descripcion: "Tratamiento de residuos" },
-    { id: 3, titulo: "Control de Calidad", descripcion: "Verificación de procesos" },
-    { id: 4, titulo: "Carga y Descarga", descripcion: "Operaciones logísticas" },
+    "https://images.unsplash.com/photo-1562077981-4d7eafd44932?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1616432043562-3671ea2e5242?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1562077981-4d7eafd44932?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1616432043562-3671ea2e5242?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1562077981-4d7eafd44932?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1616432043562-3671ea2e5242?w=600&h=400&fit=crop",
   ];
 
   return (
     <section id="galeria" className="py-32 bg-verde-bosque relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
-        {/* Nuestra Flota */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="text-center mb-16"
+        <motion.h3
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-4xl md:text-5xl font-black text-foreground mb-12 text-center"
         >
-          <motion.h2
-            variants={fadeInUp}
-            className="text-sm font-bold text-verde-limon tracking-widest uppercase mb-4"
-          >
-            Nuestra Infraestructura
-          </motion.h2>
-          <motion.h3
-            variants={fadeInUp}
-            className="text-4xl md:text-6xl font-black text-foreground mb-6"
-          >
-            Flota de <span className="text-gradient">Transporte</span>
-          </motion.h3>
-          <motion.p
-            variants={fadeInUp}
-            className="text-xl text-text-muted max-w-2xl mx-auto"
-          >
-            Unidades modernas y especializadas para el transporte seguro de residuos
-          </motion.p>
-        </motion.div>
+          Nuestra <span className="text-gradient">Flota</span>
+        </motion.h3>
 
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true }}
           variants={staggerContainer}
-          className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-24"
+          className="grid grid-cols-2 md:grid-cols-3 gap-4"
         >
-          {flotaImages.map((item) => (
+          {flotaImages.map((imagen, index) => (
             <motion.div
-              key={item.id}
+              key={index}
               variants={scaleIn}
-              whileHover={{ scale: 1.03 }}
-              className="group relative aspect-[4/3] bg-verde-bosque-light/30 border border-verde-limon/10 rounded-2xl overflow-hidden cursor-pointer hover:border-verde-limon/40 transition-all duration-300"
+              whileHover={{ scale: 1.02 }}
+              className="relative aspect-[4/3] rounded-2xl overflow-hidden"
             >
-              {/* Placeholder para imagen */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <svg className="w-16 h-16 text-verde-limon/20 group-hover:text-verde-limon/40 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
-                </svg>
-              </div>
-              {/* Overlay con info */}
-              <div className="absolute inset-0 bg-gradient-to-t from-verde-bosque via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <h4 className="text-foreground font-bold text-sm">{item.titulo}</h4>
-                <p className="text-text-muted text-xs">{item.descripcion}</p>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Nuestro Equipo de Trabajo */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="text-center mb-16"
-        >
-          <motion.h2
-            variants={fadeInUp}
-            className="text-sm font-bold text-verde-limon tracking-widest uppercase mb-4"
-          >
-            Compromiso y Profesionalismo
-          </motion.h2>
-          <motion.h3
-            variants={fadeInUp}
-            className="text-4xl md:text-6xl font-black text-foreground mb-6"
-          >
-            Nuestro <span className="text-gradient">Equipo</span>
-          </motion.h3>
-          <motion.p
-            variants={fadeInUp}
-            className="text-xl text-text-muted max-w-2xl mx-auto"
-          >
-            Personal capacitado con equipamiento de seguridad completo
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={staggerContainer}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
-        >
-          {trabajadoresImages.map((item) => (
-            <motion.div
-              key={item.id}
-              variants={scaleIn}
-              whileHover={{ scale: 1.03 }}
-              className="group relative aspect-square bg-verde-bosque-light/30 border border-verde-limon/10 rounded-2xl overflow-hidden cursor-pointer hover:border-verde-limon/40 transition-all duration-300"
-            >
-              {/* Placeholder para imagen */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <svg className="w-12 h-12 text-verde-limon/20 group-hover:text-verde-limon/40 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 5.9c1.16 0 2.1.94 2.1 2.1s-.94 2.1-2.1 2.1S9.9 9.16 9.9 8s.94-2.1 2.1-2.1m0 9c2.97 0 6.1 1.46 6.1 2.1v1.1H5.9V17c0-.64 3.13-2.1 6.1-2.1M12 4C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z" />
-                </svg>
-              </div>
-              {/* Overlay con info */}
-              <div className="absolute inset-0 bg-gradient-to-t from-verde-bosque via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <h4 className="text-foreground font-bold text-sm">{item.titulo}</h4>
-                <p className="text-text-muted text-xs">{item.descripcion}</p>
-              </div>
+              <Image
+                src={imagen}
+                alt={`Camión recolector ${index + 1}`}
+                fill
+                className="object-cover"
+              />
             </motion.div>
           ))}
         </motion.div>

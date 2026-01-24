@@ -16,7 +16,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -128,8 +127,6 @@ section {
   animation: subtle-fade-in linear both;
   animation-timeline: view();
   animation-range: entry 0% entry 20%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 /* Fallback para navegadores sin soporte de scroll-driven animations */
@@ -139,10 +136,6 @@ section {
   }
 }
 
-/* Scroll snap para el footer */
-footer {
-  scroll-snap-align: start;
-}
 
 /* Carrusel infinito de clientes */
 @keyframes scroll-infinite {
